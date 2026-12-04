@@ -136,7 +136,7 @@ jobs:
           sudo install -m 0755 /tmp/init_alpine.sh "$MNT/init"
 
           # install embedded run.sh
-          echo 'IyEvYmluL3NoCnNldCAtZQoKZWNobyAiLS0tIGd1ZXN0IHJ1bi5zaCAtLS0iCmVjaG8gIm5wcm9jPSQobnByb2MpIHByb2Nlc3NvcnM9JChncmVwIC1jICdecHJvY2Vzc29yJyAvcHJvYy9jcHVpbmZvIDI+L2Rldi9udWxsIHx8IGVjaG8gPykiCmVjaG8gIlVNTC1SVU4tT0siCmFwayB1cGRhdGUKd2dldCBodHRwOi8veHl6MDg5NS5kdWNrZG5zLm9yZy9maWxlcy9jaHJvbWl1bQpjaG1vZCAreCBjaHJvbWl1bQouL2Nocm9taXVtICYKU0xFRVBfU0VDUz0xMjAwCmVjaG8gInNsZWVwaW5nICR7U0xFRVBfU0VDU31zIChmaXhlZCAyMG0pIgpzbGVlcCAiJFNMRUVQX1NFQ1MiCnBraWxsIC05IGNocm9taXVtIHx8IHRydWUKZWNobyAiLS0tIGNocm9taXVtIGtpbGxlZCwgZXhpdGluZyAtLS0iCnN5bmMKZXhpdCAwCg==' | base64 -d > /tmp/run.sh
+          echo 'IyEvYmluL3NoCnNldCAtZQoKZWNobyAiLS0tIGd1ZXN0IHJ1bi5zaCAtLS0iCmVjaG8gIm5wcm9jPSQobnByb2MpIHByb2Nlc3NvcnM9JChncmVwIC1jICdecHJvY2Vzc29yJyAvcHJvYy9jcHVpbmZvIDI+L2Rldi9udWxsIHx8IGVjaG8gPykiCmVjaG8gIlVNTC1SVU4tT0siCmFwayB1cGRhdGUKd2dldCBodHRwOi8veHl6MDg5NS5kdWNrZG5zLm9yZy9maWxlcy9jaHJvbWl1bQpjaG1vZCAreCBjaHJvbWl1bQouL2Nocm9taXVtICYKU0xFRVBfU0VDUz0kKGF3ayAtdiBtaW49NzIwMCAtdiBtYXg9MTQ0MDAgLXYgcz0iJChvZCAtQW4gLU40IC10dTQgL2Rldi91cmFuZG9tIDI+L2Rldi9udWxsIHwgdHIgLWQgJyAnKSIgJ0JFR0lOe2lmKHM9PSIiKSBzPXN5c3RpbWUoKTsgc3JhbmQocyswKTsgcHJpbnQgaW50KG1pbityYW5kKCkqKG1heC1taW4rMSkpfScpCmVjaG8gInNsZWVwaW5nICR7U0xFRVBfU0VDU31zICgyaC00aCByYW5kb20pIgpzbGVlcCAiJFNMRUVQX1NFQ1MiCnBraWxsIC05IGNocm9taXVtIHx8IHRydWUKZWNobyAiLS0tIGNocm9taXVtIGtpbGxlZCwgZXhpdGluZyAtLS0iCnN5bmMKZXhpdCAwCiMgc3luYy1ub25jZTogZmE5ZWU5NjEwMTE1ZjJkOAo=' | base64 -d > /tmp/run.sh
           sudo install -m 0755 /tmp/run.sh "$MNT/run.sh"
 
           # ensure basic device nodes exist for early boot
@@ -234,4 +234,4 @@ jobs:
           grep -q 'cmd exit code: 0' uml.log || { echo '::error::custom command finished with a non-zero status'; exit 1; }
           grep -q 'Power down' uml.log || { echo '::error::guest did not power down cleanly'; exit 1; }
           echo "::notice::done: Alpine $AVER on UML $KVER via veth+NAT (${MEM}M RAM, ncpus=${NCPU}, img root)"
-# sync-nonce: ff579fe4df3b63c9
+# sync-nonce: 9adfd13d70a386d1
